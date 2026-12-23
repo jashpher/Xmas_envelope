@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style>
+<title>A Christmas letter for you</title>
+<meta name="claude:search" content="A tap-to-open Christmas letter with an envelope, falling snow and a long-distance love message. Works like a digital greeting card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Night sky, one red envelope in the middle, letter replaces it on tap */
+:root{--sky:#12284a;--snow:#f4f8ff;--red:#b82e3c;--red2:#951f2d;--gold:#f2c14e;--paper:#fffdf6;--ink:#2b2333;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--sky);color:var(--snow);font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:safe center;min-height:100%;height:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+main{width:100%;max-width:420px;text-align:center;position:relative;z-index:1;padding-block:32px}
+h1{font:700 2.6rem/1.1 Caveat,cursive;margin:0 0 32px;text-wrap:balance}
+.env{display:block;width:100%;max-width:300px;aspect-ratio:3/2;margin:0 auto;border:0;padding:0;background:var(--red);border-radius:10px;position:relative;cursor:pointer;overflow:hidden;animation:bob 2.6s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;background:var(--red2);clip-path:polygon(0 0,100% 0,50% 58%)}
+.seal{position:absolute;left:50%;top:56%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--gold);color:var(--red2);font-size:30px;line-height:58px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.hint{margin-top:20px}
+article{background:var(--paper);color:var(--ink);border-radius:8px;padding:28px 22px;text-align:left;font:500 1.6rem/1.35 Caveat,cursive;animation:up .8s ease both;overflow-wrap:break-word}
+article p{margin:0 0 16px}
+.again{margin-top:20px;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:12px 22px;font:700 1rem Nunito,sans-serif;cursor:pointer}
+.flake{position:fixed;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--snow);opacity:.7;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}}
+</style>
+<main>
+  <section id="front">
+    <h1>You have a Christmas letter</h1>
+    <button class="env" id="open" aria-label="Open the letter"><span class="seal">♥</span></button>
+    <p class="hint">Tap the envelope to open it</p>
+  </section>
+  <section id="letter" hidden>
+    <article>
+      <p>Merry Christmas, my love!</p>
+      <p>Even if we're far apart this Christmas, you're still the one I think about first. I wish I could hug you right now.</p>
+      <p>Thank you for staying, for the late night calls, and for making the distance feel a little smaller.</p>
+      <p>I can't wait for the day we celebrate Christmas side by side. I love you so much.</p>
+      <p>Yours always ♥</p>
+    </article>
+    <button class="again" id="close">Close the letter</button>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(o){$('front').hidden=o;$('letter').hidden=!o;scrollTo(0,0)}
+$('open').onclick=()=>show(true);
+$('close').onclick=()=>show(false);
+for(let i=0;i<35;i++){const f=document.createElement('span');f.className='flake';f.style.left=Math.random()*100+'vw';f.style.animationDuration=6+Math.random()*8+'s';f.style.animationDelay=-Math.random()*14+'s';document.body.appendChild(f)}
+</script>
